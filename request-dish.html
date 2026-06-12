@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Request a Dish | JTGeats</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+<header class="header">
+  <div class="container navbar">
+    <div class="logo">JTGeats</div>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Menu</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="contact">
+  <div class="container contact-wrapper">
+    <div class="contact-form">
+      <h3>Request a Dish</h3>
+      <p>Tell us what homemade dish you would like to order.</p>
+
+      <form action="index.html">
+        <div class="input-row">
+          <input type="text" placeholder="Your Name">
+          <input type="email" placeholder="Your e-mail">
+        </div>
+
+        <input type="text" placeholder="Dish name">
+        <textarea placeholder="Add any special details"></textarea>
+
+        <div class="request-actions">
+          <button type="submit" class="request-dish-btn">
+            Submit
+          </button>
+
+          <button type="button" class="cancel-request-btn" onclick="window.location.href='index.html'">
+            Cancel Request
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="contact-image">
+      <img src="assets/image/deliveryboy.svg" alt="">
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

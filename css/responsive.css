@@ -1,0 +1,89 @@
+@media(max-width:992px){
+
+.hero-content{
+ flex-direction:column;
+ text-align:center;
+}
+
+.food-grid{
+ grid-template-columns:repeat(2,1fr);
+}
+
+.contact-wrapper{
+ flex-direction:column;
+}
+
+}
+
+@media(max-width:768px){
+
+.nav-links{
+ display:none;
+}
+
+.food-grid{
+ grid-template-columns:1fr;
+}
+
+.hero-left h1{
+ font-size:42px;
+}
+
+}
+
+@media(max-width:992px){
+
+    .kitchen-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .popular-cards{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+}
+
+@media(max-width:768px){
+
+    .kitchen-grid{
+        grid-template-columns:1fr;
+    }
+
+    .slider-wrapper{
+        flex-direction:column;
+    }
+}
+
+@media(max-width:768px){
+  .slider-container{
+    gap:15px;
+  }
+
+  .cards-wrapper{
+    gap:15px;
+  }
+
+  .cards-wrapper .food-card{
+    width:220px;
+  }
+
+  .nav-btn{
+    width:45px;
+    height:45px;
+    font-size:18px;
+  }
+}
+
+@media(max-width:576px){
+  .slider-container{
+    gap:10px;
+  }
+
+  .cards-wrapper .food-card:not(.active){
+    display:none;
+  }
+
+  .cards-wrapper .food-card{
+    width:260px;
+  }
+}
