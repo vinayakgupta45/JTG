@@ -1,59 +1,38 @@
-const foodGridProducts = [
+const popularProducts = [
   {
-    title: "Home made pizza",
+    title: "Pizza",
     price: "Rs. 190",
     image: "assets/image/img1.png",
     rating: "4.7",
     time: "50-79 min"
   },
   {
-    title: "Home made pizza",
-    price: "Rs. 123",
-    image: "assets/image/img2.png",
-    rating: "4.7",
-    time: "50-79 min"
-  },
-  {
-    title: "Home made pizza",
-    price: "Rs. 190",
-    image: "assets/image/img3.png",
-    rating: "4.7",
-    time: "50-79 min"
-  },
-  {
-    title: "Home made pizza",
-    price: "Rs. 190",
-    image: "assets/image/img4.png",
-    rating: "4.7",
-    time: "50-79 min"
-  }
-];
-
-const popularProducts = [
-  {
-    title: "Pizza",
-    price: "Rs. 190",
-    image: "assets/image/img1.png"
-  },
-  {
     title: "Tandoori Chicken",
     price: "Rs. 184",
-    image: "assets/image/img6.png"
+    image: "assets/image/img6.png",
+    rating: "4.7",
+    time: "50-79 min"
   },
   {
     title: "Chilli Chicken",
     price: "Rs. 116",
-    image: "assets/image/img7.png"
+    image: "assets/image/img7.png",
+    rating: "4.7",
+    time: "50-79 min"
   },
   {
     title: "Burger",
     price: "Rs. 140",
-    image: "assets/image/img8.png"
+    image: "assets/image/img8.png",
+    rating: "4.7",
+    time: "50-79 min"
   },
   {
     title: "Pasta",
     price: "Rs. 170",
-    image: "assets/image/img9.png"
+    image: "assets/image/img9.png",
+    rating: "4.7",
+    time: "50-79 min"
   }
 ];
 
@@ -64,8 +43,6 @@ function openRequestDishPage() {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  renderFoodGrid();
-  setupQuantityControls();
   setupPopularSlider();
   setupVideoControls();
 });
@@ -99,58 +76,6 @@ function setupVideoControls() {
   video.addEventListener("pause", updateButton);
   video.addEventListener("ended", updateButton);
   updateButton();
-}
-
-function renderFoodGrid() {
-  const foodGrid = document.getElementById("foodGrid");
-
-  if (!foodGrid) {
-    return;
-  }
-
-  foodGrid.innerHTML = foodGridProducts.map(product => `
-    <div class="food-card">
-      <img src="${product.image}" alt="${product.title}">
-
-      <div class="card-content">
-        <div class="title-price">
-          <h4>${product.title}</h4>
-          <span>${product.price}</span>
-        </div>
-
-        <div class="card-footer">
-          <span>Star ${product.rating}</span>
-          <span>${product.time}</span>
-        </div>
-      </div>
-    </div>
-  `).join("");
-}
-
-function setupQuantityControls() {
-  document.querySelectorAll(".quantity").forEach(quantityBox => {
-    const value = quantityBox.querySelector("span");
-    const minus = quantityBox.children[0];
-    const plus = quantityBox.children[2];
-
-    if (!value || !minus || !plus) {
-      return;
-    }
-
-    let count = Number(value.textContent) || 1;
-
-    plus.addEventListener("click", () => {
-      count++;
-      value.textContent = count;
-    });
-
-    minus.addEventListener("click", () => {
-      if (count > 1) {
-        count--;
-        value.textContent = count;
-      }
-    });
-  });
 }
 
 function setupPopularSlider() {
@@ -189,7 +114,7 @@ function renderPopularSlider(slider) {
   visibleProducts.forEach((item, index) => {
     const card = document.createElement("div");
 
-    card.classList.add("food-card");
+    card.classList.add("food-card", "popular-card");
 
     if (index === 1) {
       card.classList.add("active");
@@ -198,8 +123,19 @@ function renderPopularSlider(slider) {
     card.innerHTML = `
       <img src="${item.image}" alt="${item.title}">
       <div class="card-content">
-        <h4>${item.title}</h4>
-        <p>${item.price}</p>
+        <div class="title-price">
+          <h4>${item.title}</h4>
+          <span>${item.price}</span>
+        </div>
+        <div class="card-footer">
+          <span class="rating">
+            <img class="rating-star" src="assets/image/star.png" alt=""> ${item.rating}
+          </span>
+          <span class="time">${item.time}</span>
+          <button class="add-btn" type="button" aria-label="Add ${item.title} to cart">
+            <img class="add-cart-icon" src="assets/image/addtocart.png" alt="">
+          </button>
+        </div>
       </div>
     `;
 
