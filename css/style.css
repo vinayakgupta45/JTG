@@ -8,6 +8,7 @@ body{
  font-family:'Open Sans',sans-serif;
  background:#f7f8fa;
  color:#222;
+ overflow-x:hidden;
 }
 
 .container{
@@ -53,6 +54,7 @@ body{
  display:flex;
  align-items:center;
  justify-content:space-between;
+ gap:40px;
 }
 
 .hero-left{
@@ -63,6 +65,12 @@ body{
  font-size:70px;
  line-height:1.1;
  margin-bottom:20px;
+}
+
+.hero-right img{
+ max-width:100%;
+ height:auto;
+ display:block;
 }
 
 .search-box{
@@ -102,7 +110,11 @@ body{
     object-fit:cover;
 }
 
-.discount{
+.kitchen-grid .food-card{
+    position:relative;
+}
+
+.kitchen-grid .discount{
     position:absolute;
     top:0;
     left:0;
@@ -314,11 +326,14 @@ body{
 }
 
 .food-card{
-    width:280px;
     background:#fff;
     border-radius:12px;
     overflow:hidden;
     transition:.4s ease;
+}
+
+.cards-wrapper .food-card{
+    width:280px;
 }
 
 .food-card img{
